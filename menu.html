@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | Dragon Bite</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+    <style>
+        .option-group {
+            margin: 10px 0;
+            text-align: left;
+            font-size: 14px;
+            color: #444;
+        }
+
+        .option-group label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .option-group select {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            background: #fafafa;
+            cursor: pointer;
+        }
+
+        .spicy-options {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .spicy-options label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 400;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .food-card {
+            width: 280px;
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            transition: 0.3s;
+            padding-bottom: 20px;
+        }
+
+        .food-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .food-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .food-card h3 {
+            margin: 15px 0 8px;
+        }
+
+        .food-card p {
+            padding: 0 15px;
+            min-height: 45px;
+        }
+
+        .food-card h4 {
+            margin: 15px 0;
+            color: #ff6600;
+        }
+
+        .food-card button {
+            background: #ff6600;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .food-card button:hover {
+            background: #e65100;
+        }
+
+        .menu h2 {
+            color: #ff9900;
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .page-search {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .page-search input {
+            width: 420px;
+            padding: 12px 15px;
+            border: none;
+            outline: none;
+            border-radius: 30px 0 0 30px;
+            font-size: 16px;
+        }
+
+        .page-search button {
+            padding: 12px 18px;
+            border: none;
+            background: #ff6600;
+            color: white;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+        }
+
+        .page-search button:hover {
+            background: #e65100;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">🍔 Dragon Bite</div>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html" class="active">Menu</a></li>
+                <li><a href="deals.html">Deals</a></li>
+                <li><a href="myorders.html">My Orders</a></li>
+                <li><a href="trackorder.html">Track Order</a></li>
+                <li><a href="location.html">Location</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-search">
+            <input type="text" id="headerSearch" placeholder="Search Food...">
+            <button id="searchBtn"><i class="fas fa-search"></i></button>
+        </div>
+
+        <div class="icons">
+            <span class="cart-icon-wrap" id="cart-icon-trigger">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-badge">0</span>
+            </span>
+            <i class="fas fa-user"></i>
+        </div>
+    </header>
+
+    <!-- ================= CART SIDEBAR ================= -->
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>🛒 Your Cart</h2>
+            <span id="closeCart">&times;</span>
+        </div>
+
+        <div id="cartItems">
+            <p class="empty-cart">Your cart is empty.</p>
+        </div>
+
+        <div class="cart-footer">
+            <h3>Total : <span id="cartTotal">Rs.0</span></h3>
+            <button id="confirmOrder">Confirm Order</button>
+        </div>
+    </div>
+
+    <!-- ================= MENU HEADER ================= -->
+
+    <section class="search-section">
+        <h2>Explore the Menu</h2>
+
+        <div class="page-search">
+            <input type="text" id="menuSearch" placeholder="Search Burger, Pizza, Fries...">
+            <button id="menuSearchBtn"><i class="fas fa-search"></i></button>
+        </div>
+    </section>
+
+    <!-- ================= BURGERS ================= -->
+
+    <section class="menu" id="burger">
+        <h2>Burgers</h2>
+
+        <div class="menu-container">
+
+            <div class="food-card">
+                <img src="burger.jpeg" alt="Dragon Burger">
+                <h3>Dragon Burger</h3>
+                <p>Juicy grilled patty with spicy dragon sauce</p>
+
+                <div class="option-group">
+                    <label>Bread:</label>
+                    <select class="bread-select">
+                        <option value="brown">Brown Bread</option>
+                        <option value="black">Black Bread</option>
+                    </select>
+                </div>
+
+                <div class="option-group">
+                    <label>Spicy Level:</label>
+                    <div class="spicy-options">
+                        <label><input type="radio" name="spicy-burger1" value="1" checked> 🌶️</label>
+                        <label><input type="radio" name="spicy-burger1" value="2"> 🌶️🌶️</label>
+                        <label><input type="radio" name="spicy-burger1" value="3"> 🌶️🌶️🌶️</label>
+                    </div>
+                </div>
+
+                <h4>Rs. 450</h4>
+                <button class="add-cart" data-name="Dragon Burger" data-price="450">Add To Cart</button>
+            </div>
+
+            <div class="food-card">
+                <img src="volcanic burger.jpeg" alt="Volcano Burger">
+                <h3>Volcano Burger</h3>
+                <p>Double patty with molten cheese and hot sauce</p>
+
+                <div class="option-group">
+                    <label>Bread:</label>
+                    <select class="bread-select">
+                        <option value="brown">Brown Bread</option>
+                        <option value="black">Black Bread</option>
+                    </select>
+                </div>
+
+                <div class="option-group">
+                    <label>Spicy Level:</label>
+                    <div class="spicy-options">
+                        <label><input type="radio" name="spicy-burger2" value="1"> 🌶️</label>
+                        <label><input type="radio" name="spicy-burger2" value="2" checked> 🌶️🌶️</label>
+                        <label><input type="radio" name="spicy-burger2" value="3"> 🌶️🌶️🌶️</label>
+                    </div>
+                </div>
+
+                <h4>Rs. 650</h4>
+                <button class="add-cart" data-name="Volcano Burger" data-price="650">Add To Cart</button>
+            </div>
+
+            <div class="food-card">
+                <img src="beef.jpeg" alt="Classic Burger">
+                <h3>Classic Burger</h3>
+                <p>Beef patty, lettuce, tomato, house sauce</p>
+
+                <div class="option-group">
+                    <label>Bread:</label>
+                    <select class="bread-select">
+                        <option value="brown">Brown Bread</option>
+                        <option value="black">Black Bread</option>
+                    </select>
+                </div>
+
+                <div class="option-group">
+                    <label>Spicy Level:</label>
+                    <div class="spicy-options">
+                        <label><input type="radio" name="spicy-burger3" value="1" checked> 🌶️</label>
+                        <label><input type="radio" name="spicy-burger3" value="2"> 🌶️🌶️</label>
+                        <label><input type="radio" name="spicy-burger3" value="3"> 🌶️🌶️🌶️</label>
+                    </div>
+                </div>
+
+                <h4>Rs. 380</h4>
+                <button class="add-cart" data-name="Classic Burger" data-price="380">Add To Cart</button>
+            </div>
+
+            <div class="food-card">
+                <img src="afghani burger.jpeg" alt="Afghani Burger">
+                <h3>Afghani Burger</h3>
+                <p>Beef patty, lettuce, tomato, house sauce</p>
+
+                <div class="option-group">
+                    <label>Bread:</label>
+                    <select class="bread-select">
+                        <option value="tortilla">Tortilla</option>
+                        <option value="flour">Flour Tortilla</option>
+                        <option value="lavash">Lavash</option>
+                    </select>
+                </div>
+
+                <div class="option-group">
+                    <label>Spicy Level:</label>
+                    <div class="spicy-options">
+                        <label><input type="radio" name="spicy-burger4" value="1" checked> 🌶️</label>
+                        <label><input type="radio" name="spicy-burger4" value="2"> 🌶️🌶️</label>
+                        <label><input type="radio" name="spicy-burger4" value="3"> 🌶️🌶️🌶️</label>
+                    </div>
+                </div>
+
+                <h4>Rs. 250</h4>
+                <button class="add-cart" data-name="Afghani Burger" data-price="250">Add To Cart</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= CHICKEN WINGS ================= -->
+
+    <section class="menu" id="wings">
+        <h2>Chicken Wings</h2>
+
+        <div class="menu-container">
+
+            <div class="food-card">
+                <img src="3 wings.jpeg" alt="Hot Wings">
+                <h3>Hot Wings</h3>
+                <p>3 Crispy chicken wings</p>
+
+                <div class="option-group">
+                    <label>Spicy Level:</label>
+                    <div class="spicy-options">
+                        <label><input type="radio" name="spicy-wing1" value="1" checked> 🌶️</label>
+                        <label><input type="radio" name="spicy-wing1" value="2"> 🌶️🌶️</label>
+                        <label><input type="radio" name="spicy-wing1" value="3"> 🌶️🌶️🌶️</label>
+                    </div>
+                </div>
+
+                <h4>Rs. 500</h4>
+                <button class="add-cart" data-name="Hot Wings" data-price="500">Add To Cart</button>
+            </div>
+
+            <div class="food-card">
+                <img src="hot chicken wings.jpeg" alt="Chicken Wings">
+                <h3>Chicken Wings</h3>
+                <p>10 Crispy chicken wings with a classic spicy kick</p>
+
+                <div class="option-group">
+                    <label>Spicy Level:</label>
+                    <div class="spicy-options">
+                        <label><input type="radio" name="spicy-wing2" value="1" checked> 🌶️</label>
+                        <label><input type="radio" name="spicy-wing2" value="2"> 🌶️🌶️</label>
+                        <label><input type="radio" name="spicy-wing2" value="3"> 🌶️🌶️🌶️</label>
+                    </div>
+                </div>
+
+                <h4>Rs. 500</h4>
+                <button class="add-cart" data-name="Chicken Wings" data-price="500">Add To Cart</button>
+            </div>
+
+            <div class="food-card">
+                <img src="tangy masala.jpeg" alt="Dragon Tangy Wings">
+                <h3>Dragon Tangy Wings</h3>
+                <p>10 Crispy wings with a spicy and tangy masala flavor</p>
+
+                <div class="option-group">
+                    <label>Spicy Level:</label>
+                    <div class="spicy-options">
+                        <label><input type="radio" name="spicy-wing3" value="1"> 🌶️</label>
+                        <label><input type="radio" name="spicy-wing3" value="2" checked> 🌶️🌶️</label>
+                        <label><input type="radio" name="spicy-wing3" value="3"> 🌶️🌶️🌶️</label>
+                    </div>
+                </div>
+
+                <h4>Rs. 630</h4>
+                <button class="add-cart" data-name="Dragon Tangy Wings" data-price="630">Add To Cart</button>
+            </div>
+
+            <div class="food-card">
+                <img src="cheezy wings.jpeg" alt="Cheesy Dynamite Wings">
+                <h3>Cheesy Dynamite Wings</h3>
+                <p>10 Hot wings topped with cheese sauce and jalapenos</p>
+
+                <div class="option-group">
+                    <label>Spicy Level:</label>
+                    <div class="spicy-options">
+                        <label><input type="radio" name="spicy-wing4" value="1" checked> 🌶️</label>
+                        <label><input type="radio" name="spicy-wing4" value="2"> 🌶️🌶️</label>
+                        <label><input type="radio" name="spicy-wing4" value="3"> 🌶️🌶️🌶️</label>
+                    </div>
+                </div>
+
+                <h4>Rs. 780</h4>
+                <button class="add-cart" data-name="Cheesy Dynamite Wings" data-price="780">Add To Cart</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= PIZZA ================= -->
+
+    <section class="menu" id="pizza">
+        <h2>Pizza</h2>
+
+        <div class="menu-container">
+
+            <div class="food-card">
+                <img src="pizza.jpeg" alt="Fire Pizza">
+                <h3>Fire Pizza</h3>
+                <p>Loaded cheese pizza with a fiery kick</p>
+
+                <div class="option-group">
+                    <label>Size:</label>
+                    <select class="size-select">
+                        <option value="small" data-price="600">Small - Rs. 600</option>
+                        <option value="medium" data-price="900" selected>Medium - Rs. 900</option>
+                        <option value="large" data-price="1200">Large - Rs. 1200</option>
+                    </select>
+                </div>
+
+                <div class="option-group">
+                    <label>Spicy Level:</label>
+                    <div class="spicy-options">
+                        <label><input type="radio" name="spicy-pizza1" value="1"> 🌶️</label>
+                        <label><input type="radio" name="spicy-pizza1" value="2"> 🌶️🌶️</label>
+                        <label><input type="radio" name="spicy-pizza1" value="3" checked> 🌶️🌶️🌶️</label>
+                    </div>
+                </div>
+
+                <h4 class="price-display">Rs. 900</h4>
+                <button class="add-cart" data-name="Fire Pizza" data-price="900">Add To Cart</button>
+            </div>
+
+            <div class="food-card">
+                <img src="crown crust.jpeg" alt="Crown Crust Pizza">
+                <h3>Crown Crust Pizza</h3>
+                <p>Loaded cheese pizza with a fiery kick</p>
+
+                <div class="option-group">
+                    <label>Size:</label>
+                    <select class="size-select">
+                        <option value="small" data-price="600">Small - Rs. 600</option>
+                        <option value="medium" data-price="900" selected>Medium - Rs. 900</option>
+                        <option value="large" data-price="1200">Large - Rs. 1200</option>
+                    </select>
+                </div>
+
+                <div class="option-group">
+                    <label>Spicy Level:</label>
+                    <div class="spicy-options">
+                        <label><input type="radio" name="spicy-pizza2" value="1"> 🌶️</label>
+                        <label><input type="radio" name="spicy-pizza2" value="2"> 🌶️🌶️</label>
+                        <label><input type="radio" name="spicy-pizza2" value="3" checked> 🌶️🌶️🌶️</label>
+                    </div>
+                </div>
+
+                <h4 class="price-display">Rs. 900</h4>
+                <button class="add-cart" data-name="Crown Crust Pizza" data-price="900">Add To Cart</button>
+            </div>
+
+            <div class="food-card">
+                <img src="pepproni.jpeg" alt="Pepperoni Pizza">
+                <h3>Pepperoni Pizza</h3>
+                <p>Classic pepperoni with mozzarella</p>
+
+                <div class="option-group">
+                    <label>Size:</label>
+                    <select class="size-select">
+                        <option value="small" data-price="550">Small - Rs. 550</option>
+                        <option value="medium" data-price="850" selected>Medium - Rs. 850</option>
+                        <option value="large" data-price="1150">Large - Rs. 1150</option>
+                    </select>
+                </div>
+
+                <div class="option-group">
+                    <label>Spicy Level:</label>
+                    <div class="spicy-options">
+                        <label><input type="radio" name="spicy-pizza3" value="1" checked> 🌶️</label>
+                        <label><input type="radio" name="spicy-pizza3" value="2"> 🌶️🌶️</label>
+                        <label><input type="radio" name="spicy-pizza3" value="3"> 🌶️🌶️🌶️</label>
+                    </div>
+                </div>
+
+                <h4 class="price-display">Rs. 850</h4>
+                <button class="add-cart" data-name="Pepperoni Pizza" data-price="850">Add To Cart</button>
+            </div>
+
+            <div class="food-card">
+                <img src="tikka.jpeg" alt="Tikka Pizza">
+                <h3>Tikka Pizza</h3>
+                <p>Classic pepperoni with mozzarella</p>
+
+                <div class="option-group">
+                    <label>Size:</label>
+                    <select class="size-select">
+                        <option value="small" data-price="550">Small - Rs. 550</option>
+                        <option value="medium" data-price="850" selected>Medium - Rs. 850</option>
+                        <option value="large" data-price="1150">Large - Rs. 1150</option>
+                    </select>
+                </div>
+
+                <div class="option-group">
+                    <label>Spicy Level:</label>
+                    <div class="spicy-options">
+                        <label><input type="radio" name="spicy-pizza4" value="1" checked> 🌶️</label>
+                        <label><input type="radio" name="spicy-pizza4" value="2"> 🌶️🌶️</label>
+                        <label><input type="radio" name="spicy-pizza4" value="3"> 🌶️🌶️🌶️</label>
+                    </div>
+                </div>
+
+                <h4 class="price-display">Rs. 850</h4>
+                <button class="add-cart" data-name="Tikka Pizza" data-price="850">Add To Cart</button>
+            </div>
+
+            <div class="food-card">
+                <img src="malai.jpeg" alt="Malai Pizza">
+                <h3>Malai Pizza</h3>
+                <p>Classic pepperoni with mozzarella</p>
+
+                <div class="option-group">
+                    <label>Size:</label>
+                    <select class="size-select">
+                        <option value="small" data-price="550">Small - Rs. 550</option>
+                        <option value="medium" data-price="850" selected>Medium - Rs. 850</option>
+                        <option value="large" data-price="1150">Large - Rs. 1150</option>
+                    </select>
+                </div>
+
+                <div class="option-group">
+                    <label>Spicy Level:</label>
+                    <div class="spicy-options">
+                        <label><input type="radio" name="spicy-pizza5" value="1" checked> 🌶️</label>
+                        <label><input type="radio" name="spicy-pizza5" value="2"> 🌶️🌶️</label>
+                        <label><input type="radio" name="spicy-pizza5" value="3"> 🌶️🌶️🌶️</label>
+                    </div>
+                </div>
+
+                <h4 class="price-display">Rs. 850</h4>
+                <button class="add-cart" data-name="Malai Pizza" data-price="850">Add To Cart</button>
+            </div>
+
+            <div class="food-card">
+                <img src="bbq.jpeg" alt="BBQ Pizza">
+                <h3>BBQ Pizza</h3>
+                <p>Classic pepperoni with mozzarella</p>
+
+                <div class="option-group">
+                    <label>Size:</label>
+                    <select class="size-select">
+                        <option value="small" data-price="550">Small - Rs. 550</option>
+                        <option value="medium" data-price="850" selected>Medium - Rs. 850</option>
+                        <option value="large" data-price="1150">Large - Rs. 1150</option>
+                    </select>
+                </div>
+
+                <div class="option-group">
+                    <label>Spicy Level:</label>
+                    <div class="spicy-options">
+                        <label><input type="radio" name="spicy-pizza6" value="1" checked> 🌶️</label>
+                        <label><input type="radio" name="spicy-pizza6" value="2"> 🌶️🌶️</label>
+                        <label><input type="radio" name="spicy-pizza6" value="3"> 🌶️🌶️🌶️</label>
+                    </div>
+                </div>
+
+                <h4 class="price-display">Rs. 850</h4>
+                <button class="add-cart" data-name="BBQ Pizza" data-price="850">Add To Cart</button>
+            </div>
+
+            <div class="food-card">
+                <img src="special pizza.png" alt="Special Pizza">
+                <h3>Special Pizza</h3>
+                <p>Classic pepperoni with mozzarella</p>
+
+                <div class="option-group">
+                    <label>Size:</label>
+                    <select class="size-select">
+                        <option value="small" data-price="550">Small - Rs. 550</option>
+                        <option value="medium" data-price="850" selected>Medium - Rs. 850</option>
+                        <option value="large" data-price="1150">Large - Rs. 1150</option>
+                    </select>
+                </div>
+
+                <div class="option-group">
+                    <label>Spicy Level:</label>
+                    <div class="spicy-options">
+                        <label><input type="radio" name="spicy-pizza7" value="1" checked> 🌶️</label>
+                        <label><input type="radio" name="spicy-pizza7" value="2"> 🌶️🌶️</label>
+                        <label><input type="radio" name="spicy-pizza7" value="3"> 🌶️🌶️🌶️</label>
+                    </div>
+                </div>
+
+                <h4 class="price-display">Rs. 850</h4>
+                <button class="add-cart" data-name="Special Pizza" data-price="850">Add To Cart</button>
+            </div>
+
+            <div class="food-card">
+                <img src="fajita.png" alt="Fajita Pizza">
+                <h3>Fajita Pizza</h3>
+                <p>Classic pepperoni with mozzarella</p>
+
+                <div class="option-group">
+                    <label>Size:</label>
+                    <select class="size-select">
+                        <option value="small" data-price="550">Small - Rs. 550</option>
+                        <option value="medium" data-price="850" selected>Medium - Rs. 850</option>
+                        <option value="large" data-price="1150">Large - Rs. 1150</option>
+                    </select>
+                </div>
+
+                <div class="option-group">
+                    <label>Spicy Level:</label>
+                    <div class="spicy-options">
+                        <label><input type="radio" name="spicy-pizza8" value="1" checked> 🌶️</label>
+                        <label><input type="radio" name="spicy-pizza8" value="2"> 🌶️🌶️</label>
+                        <label><input type="radio" name="spicy-pizza8" value="3"> 🌶️🌶️🌶️</label>
+                    </div>
+                </div>
+
+                <h4 class="price-display">Rs. 850</h4>
+                <button class="add-cart" data-name="Fajita Pizza" data-price="850">Add To Cart</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= FRIES & SIDES ================= -->
+
+    <section class="menu" id="fries">
+        <h2>Fries & Sides</h2>
+
+        <div class="menu-container">
+
+            <div class="food-card">
+                <img src="simple fries.jpeg" alt="Regular Fries">
+                <h3>Regular Fries</h3>
+                <p>Golden, crispy fries seasoned to perfection</p>
+
+                <div class="option-group">
+                    <label>Spicy Level:</label>
+                    <div class="spicy-options">
+                        <label><input type="radio" name="spicy-fries1" value="1"> 🌶️</label>
+                        <label><input type="radio" name="spicy-fries1" value="2" checked> 🌶️🌶️</label>
+                        <label><input type="radio" name="spicy-fries1" value="3"> 🌶️🌶️🌶️</label>
+                    </div>
+                </div>
+
+                <h4>Rs. 150</h4>
+                <button class="add-cart" data-name="Regular Fries" data-price="150">Add To Cart</button>
+            </div>
+
+            <div class="food-card">
+                <img src="masala fries.jpeg" alt="Masala Fries">
+                <h3>Masala Fries</h3>
+                <p>Crispy fries tossed in our special spicy masala seasoning</p>
+
+                <div class="option-group">
+                    <label>Spicy Level:</label>
+                    <div class="spicy-options">
+                        <label><input type="radio" name="spicy-fries2" value="1"> 🌶️</label>
+                        <label><input type="radio" name="spicy-fries2" value="2" checked> 🌶️🌶️</label>
+                        <label><input type="radio" name="spicy-fries2" value="3"> 🌶️🌶️🌶️</label>
+                    </div>
+                </div>
+
+                <h4>Rs. 200</h4>
+                <button class="add-cart" data-name="Masala Fries" data-price="200">Add To Cart</button>
+            </div>
+
+            <div class="food-card">
+                <img src="loaded fries.png" alt="loaded fries">
+                <h3>Loaded Fries</h3>
+                <p>Crispy fries topped with melted cheese, sauces, and delicious toppings</p>
+
+                <div class="option-group">
+                    <label>Spicy Level:</label>
+                    <div class="spicy-options">
+                        <label><input type="radio" name="spicy-dip1" value="1" checked> 🌶️</label>
+                        <label><input type="radio" name="spicy-dip1" value="2"> 🌶️🌶️</label>
+                        <label><input type="radio" name="spicy-dip1" value="3"> 🌶️🌶️🌶️</label>
+                    </div>
+                </div>
+
+                <h4>Rs. 200</h4>
+                <button class="add-cart" data-name="Dip Sauce Trio" data-price="70">Add To Cart</button>
+            </div>
+
+            <div class="food-card">
+                <img src="dip sauce.jpeg" alt="Dip Sauce">
+                <h3>Dip Sauce</h3>
+                <p>Choose from our signature dip flavors</p>
+
+                <div class="option-group">
+                    <label>Sauce Flavor:</label>
+                    <select class="sauce-select">
+                        <option value="garlic" selected>Garlic Sauce</option>
+                        <option value="mustard">Mustard Sauce</option>
+                        <option value="bbq">BBQ Sauce</option>
+                        <option value="mayo">Mayo Sauce</option>
+                    </select>
+                </div>
+
+                <h4>Rs. 70</h4>
+                <button class="add-cart" data-name="Dip Sauce" data-price="70">Add To Cart</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= WRAPS & SANDWICHES ================= -->
+
+    <section class="menu" id="wrap">
+        <h2>Wraps & Sandwiches</h2>
+
+        <div class="menu-container">
+
+            <div class="food-card">
+                <img src="wrap.jpeg" alt="Dragon Wrap">
+                <h3>Dragon Wrap</h3>
+                <p>Grilled shawarma wrap with garlic sauce</p>
+
+                <div class="option-group">
+                    <label>Spicy Level:</label>
+                    <div class="spicy-options">
+                        <label><input type="radio" name="spicy-wrap1" value="1"> 🌶️</label>
+                        <label><input type="radio" name="spicy-wrap1" value="2" checked> 🌶️🌶️</label>
+                        <label><input type="radio" name="spicy-wrap1" value="3"> 🌶️🌶️🌶️</label>
+                    </div>
+                </div>
+
+                <h4>Rs. 400</h4>
+                <button class="add-cart" data-name="Dragon Wrap" data-price="400">Add To Cart</button>
+            </div>
+
+            <div class="food-card">
+                <img src="Fajita.jpeg" alt="Fajita Shawarma">
+                <h3>Fajita Shawarma</h3>
+                <p>Tender chicken with bold fajita flavors</p>
+
+                <div class="option-group">
+                    <label>Spicy Level:</label>
+                    <div class="spicy-options">
+                        <label><input type="radio" name="spicy-wrap2" value="1" checked> 🌶️</label>
+                        <label><input type="radio" name="spicy-wrap2" value="2"> 🌶️🌶️</label>
+                        <label><input type="radio" name="spicy-wrap2" value="3"> 🌶️🌶️🌶️</label>
+                    </div>
+                </div>
+
+                <h4>Rs. 250</h4>
+                <button class="add-cart" data-name="Fajita Shawarma" data-price="250">Add To Cart</button>
+            </div>
+
+            <div class="food-card">
+                <img src="zinger shawarma.jpeg" alt="Zinger Shawarma">
+                <h3>Zinger Shawarma</h3>
+                <p>Crispy zinger chicken wrapped in soft bread with fresh veggies and special</p>
+
+                <div class="option-group">
+                    <label>Spicy Level:</label>
+                    <div class="spicy-options">
+                        <label><input type="radio" name="spicy-wrap3" value="1" checked> 🌶️</label>
+                        <label><input type="radio" name="spicy-wrap3" value="2"> 🌶️🌶️</label>
+                        <label><input type="radio" name="spicy-wrap3" value="3"> 🌶️🌶️🌶️</label>
+                    </div>
+                </div>
+
+                <h4>Rs. 350</h4>
+                <button class="add-cart" data-name="Zinger Shawarma" data-price="250">Add To Cart</button>
+            </div>
+
+            <div class="food-card">
+                <img src="club sandwich.jpeg" alt="Club Sandwich">
+                <h3>Club Sandwich</h3>
+                <p>Triple layer sandwich with chicken and veggies</p>
+
+                <div class="option-group">
+                    <label>Spicy Level:</label>
+                    <div class="spicy-options">
+                        <label><input type="radio" name="spicy-wrap4" value="1" checked> 🌶️</label>
+                        <label><input type="radio" name="spicy-wrap4" value="2"> 🌶️🌶️</label>
+                        <label><input type="radio" name="spicy-wrap4" value="3"> 🌶️🌶️🌶️</label>
+                    </div>
+                </div>
+
+                <h4>Rs. 350</h4>
+                <button class="add-cart" data-name="Club Sandwich" data-price="350">Add To Cart</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= PASTA ================= -->
+
+    <section class="menu" id="pasta">
+    <h2>Pasta</h2>
+
+    <div class="menu-container">
+
+        <div class="food-card">
+            <img src="pasta.jpeg" alt="Spicy Pasta">
+            <h3>Spicy Pasta</h3>
+            <p>Creamy pasta with a spicy tomato base</p>
+
+            <div class="option-group">
+                <label>Size:</label>
+                <select class="size-select">
+                    <option value="small" data-price="300" selected>F1 - Small - Rs. 300</option>
+                    <option value="large" data-price="500">F2 - Large - Rs. 500</option>
+                </select>
+            </div>
+
+            <div class="option-group">
+                <label>Spicy Level:</label>
+                <div class="spicy-options">
+                    <label><input type="radio" name="spicy-pasta1" value="1"> 🌶️</label>
+                    <label><input type="radio" name="spicy-pasta1" value="2"> 🌶️🌶️</label>
+                    <label><input type="radio" name="spicy-pasta1" value="3" checked> 🌶️🌶️🌶️</label>
+                </div>
+            </div>
+
+            <h4 class="price-display">Rs. 300</h4>
+            <button class="add-cart" data-name="Spicy Pasta" data-price="300">Add To Cart</button>
+        </div>
+
+        <div class="food-card">
+            <img src="flaming pasta.png" alt="Flaming Pasta">
+            <h3>Flaming Pasta</h3>
+            <p>Creamy, cheesy pasta with a bold and fiery flavor</p>
+
+            <div class="option-group">
+                <label>Size:</label>
+                <select class="size-select">
+                    <option value="small" data-price="350" selected>F1 - Small - Rs. 350</option>
+                    <option value="large" data-price="600">F2 - Large - Rs. 600</option>
+                </select>
+            </div>
+
+            <div class="option-group">
+                <label>Spicy Level:</label>
+                <div class="spicy-options">
+                    <label><input type="radio" name="spicy-pasta2" value="1"> 🌶️</label>
+                    <label><input type="radio" name="spicy-pasta2" value="2"> 🌶️🌶️</label>
+                    <label><input type="radio" name="spicy-pasta2" value="3" checked> 🌶️🌶️🌶️</label>
+                </div>
+            </div>
+
+            <h4 class="price-display">Rs. 350</h4>
+            <button class="add-cart" data-name="Flaming Pasta" data-price="350">Add To Cart</button>
+        </div>
+
+        <div class="food-card">
+            <img src="tandoori pasta.png" alt="Tandoori Pasta">
+            <h3>Tandoori Pasta</h3>
+            <p>Smoky, creamy & cheesy</p>
+
+            <div class="option-group">
+                <label>Size:</label>
+                <select class="size-select">
+                    <option value="small" data-price="350" selected>F1 - Small - Rs. 350</option>
+                    <option value="large" data-price="750">F2 - Large - Rs. 750</option>
+                </select>
+            </div>
+
+            <div class="option-group">
+                <label>Spicy Level:</label>
+                <div class="spicy-options">
+                    <label><input type="radio" name="spicy-pasta3" value="1"> 🌶️</label>
+                    <label><input type="radio" name="spicy-pasta3" value="2"> 🌶️🌶️</label>
+                    <label><input type="radio" name="spicy-pasta3" value="3" checked> 🌶️🌶️🌶️</label>
+                </div>
+            </div>
+
+            <h4 class="price-display">Rs. 350</h4>
+            <button class="add-cart" data-name="Tandoori Pasta" data-price="350">Add To Cart</button>
+        </div>
+
+        <div class="food-card">
+            <img src="signature pasta.png" alt="Signature Pasta">
+            <h3>Signature Pasta</h3>
+            <p>Our special creamy pasta made with signature sauces and premium flavors</p>
+
+            <div class="option-group">
+                <label>Size:</label>
+                <select class="size-select">
+                    <option value="small" data-price="400" selected>F1 - Small - Rs. 400</option>
+                    <option value="large" data-price="800">F2 - Large - Rs. 800</option>
+                </select>
+            </div>
+
+            <div class="option-group">
+                <label>Spicy Level:</label>
+                <div class="spicy-options">
+                    <label><input type="radio" name="spicy-pasta4" value="1"> 🌶️</label>
+                    <label><input type="radio" name="spicy-pasta4" value="2"> 🌶️🌶️</label>
+                    <label><input type="radio" name="spicy-pasta4" value="3" checked> 🌶️🌶️🌶️</label>
+                </div>
+            </div>
+
+            <h4 class="price-display">Rs. 400</h4>
+            <button class="add-cart" data-name="Signature Pasta" data-price="400">Add To Cart</button>
+        </div>
+
+    </div>
+</section>
+
+    <!-- ================= DRINKS ================= -->
+
+    <section class="menu" id="drinks">
+        <h2>Drinks</h2>
+
+        <div class="menu-container">
+
+            <div class="food-card">
+                <img src="coke.jpeg" alt="Coke">
+                <h3>Coke</h3>
+                <p>Refreshing cold beverage</p>
+                <h4>Rs. 150</h4>
+                <button class="add-cart" data-name="Coke" data-price="150">Add To Cart</button>
+            </div>
+
+            <div class="food-card">
+                <img src="7up.jpeg" alt="7Up">
+                <h3>7Up</h3>
+                <p>Refreshing cold beverage</p>
+                <h4>Rs. 150</h4>
+                <button class="add-cart" data-name="7Up" data-price="150">Add To Cart</button>
+            </div>
+
+            <div class="food-card">
+                <img src="mint.jpeg" alt="Mint Margarita">
+                <h3>Mint Margarita</h3>
+                <p>Refreshing cold beverage</p>
+                <h4>Rs. 150</h4>
+                <button class="add-cart" data-name="Mint Margarita" data-price="150">Add To Cart</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer id="contact">
+        <h2>Dragon Bite</h2>
+        <p>Delicious Food Delivered Fast.</p>
+
+        <div class="social">
+            <i class="fab fa-facebook"></i>
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-youtube"></i>
+            <i class="fab fa-twitter"></i>
+        </div>
+
+        <p>© 2026 Dragon Bite. All Rights Reserved.</p>
+    </footer>
+
+    <button id="topBtn">↑</button>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

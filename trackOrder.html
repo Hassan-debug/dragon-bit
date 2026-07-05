@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order | Dragon Bite</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+    <style>
+        .track-hero {
+            background: #b90303;
+            color: white;
+            text-align: center;
+            padding: 50px 10%;
+        }
+
+        .track-hero h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .track-section {
+            background: #000;
+        }
+
+        .track-section h2 {
+            text-align: center;
+            color: #ff9900;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .order-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 18px rgba(0,0,0,.15);
+        }
+
+        .order-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+        }
+
+        .order-top h3 {
+            color: #ff4500;
+        }
+
+        .order-status {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .status-delivered {
+            background: #2e7d32;
+        }
+
+        .status-preparing {
+            background: #ff9900;
+        }
+
+        .status-cancelled {
+            background: #b90303;
+        }
+
+        .order-items {
+            color: #555;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .order-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .order-total {
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .no-orders-note {
+            text-align: center;
+            color: #ccc;
+            margin-top: 30px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">🍔 Dragon Bite</div>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="deals.html">Deals</a></li>
+                <li><a href="myorders.html">My Orders</a></li>
+                <li><a href="trackorder.html" class="active">Track Order</a></li>
+                <li><a href="location.html">Location</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-search">
+            <input type="text" id="headerSearch" placeholder="Search Food...">
+            <button id="searchBtn"><i class="fas fa-search"></i></button>
+        </div>
+
+        <div class="icons">
+            <span class="cart-icon-wrap" id="cart-icon-trigger">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-badge">0</span>
+            </span>
+            <a href="location.html" style="color:inherit;"><i class="fas fa-user"></i></a>
+        </div>
+    </header>
+
+    <!-- ================= CART SIDEBAR ================= -->
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>🛒 Your Cart</h2>
+            <span id="closeCart">&times;</span>
+        </div>
+
+        <div id="cartItems">
+            <p class="empty-cart">Your cart is empty.</p>
+        </div>
+
+        <div class="cart-footer">
+            <h3>Total : <span id="cartTotal">Rs.0</span></h3>
+            <button id="confirmOrder">Confirm Order</button>
+        </div>
+    </div>
+
+    <!-- ================= TRACK HERO ================= -->
+
+    <div class="track-hero">
+        <h1>📍 Track Your Order</h1>
+        <p>See exactly where your food is, live</p>
+    </div>
+
+    <!-- ================= TRACK SECTION ================= -->
+
+    <section class="track-section">
+        <h2>Track Order</h2>
+
+        <div class="track-search">
+            <input type="text" id="trackSearchInput" placeholder="Enter Order ID (e.g. DB1042)...">
+            <button id="trackSearchBtn"><i class="fas fa-search"></i></button>
+        </div>
+
+        <div id="trackList">
+            <!-- Tracking cards render here dynamically via script.js -->
+        </div>
+
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer id="contact">
+        <h2>Dragon Bite</h2>
+        <p>Delicious Food Delivered Fast.</p>
+
+        <div class="social">
+            <i class="fab fa-facebook"></i>
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-youtube"></i>
+            <i class="fab fa-twitter"></i>
+        </div>
+
+        <p>© 2026 Dragon Bite. All Rights Reserved.</p>
+    </footer>
+
+    <button id="topBtn">↑</button>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Location | Dragon Bite</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+
+    <style>
+        .location-hero {
+            background: linear-gradient(135deg, #ff4500, #ff9900);
+            color: white;
+            text-align: center;
+            padding: 50px 10%;
+        }
+
+        .location-hero h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .location-section {
+            background: #000;
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .location-info {
+            flex: 1;
+            min-width: 280px;
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 10px 20px rgba(0,0,0,.15);
+            height: fit-content;
+        }
+
+        .location-info h2 {
+            color: #ff4500;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .location-info p {
+            margin-bottom: 15px;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        .location-info i {
+            color: #ff6600;
+            width: 25px;
+        }
+
+        .location-info button {
+            margin-top: 15px;
+            background: #ff6600;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .location-info button:hover {
+            background: black;
+        }
+
+        .location-picker {
+            flex: 1.4;
+            min-width: 320px;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,.15);
+        }
+
+        .location-picker h2 {
+            color: #ff4500;
+            margin-bottom: 8px;
+            font-size: 28px;
+        }
+
+        .location-picker .hint {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .address-search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 18px;
+            position: relative;
+        }
+
+        #address-input {
+            flex: 1;
+            padding: 14px 18px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        #address-input:focus {
+            border-color: #ff6600;
+        }
+
+        #suggestions-list {
+            position: absolute;
+            top: 56px;
+            left: 0;
+            right: 58px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 8px 20px rgba(0,0,0,.2);
+            max-height: 220px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+        }
+
+        #suggestions-list div {
+            padding: 12px 18px;
+            text-align: left;
+            cursor: pointer;
+            font-size: 14px;
+            color: #333;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        #suggestions-list div:hover {
+            background: #fff3e6;
+            color: #ff4500;
+        }
+
+        .locate-btn {
+            background: #ff6600;
+            color: white;
+            border: none;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            transition: .3s;
+            flex-shrink: 0;
+        }
+
+        .locate-btn:hover {
+            background: black;
+        }
+
+        #map {
+            width: 100%;
+            height: 380px;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .confirm-location-btn {
+            margin-top: 18px;
+            width: 100%;
+            background: #b90303;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .confirm-location-btn:hover {
+            background: #8a0202;
+        }
+
+        .branches {
+            background: #000;
+        }
+
+        .branches h2 {
+            text-align: center;
+            color: #ff9900;
+            font-size: 36px;
+            margin-bottom: 40px;
+        }
+
+        .branch-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .branch-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,.08);
+            transition: .3s;
+        }
+
+        .branch-card:hover {
+            background: #ff9900;
+            color: white;
+        }
+
+        .branch-card i {
+            font-size: 35px;
+            margin-bottom: 15px;
+            color: #ff4500;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">🍔 Dragon Bite</div>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="deals.html">Deals</a></li>
+                <li><a href="myorders.html">My Orders</a></li>
+                <li><a href="trackorder.html">Track Order</a></li>
+                <li><a href="location.html" class="active">Location</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-search">
+            <input type="text" id="headerSearch" placeholder="Search Food...">
+            <button id="searchBtn"><i class="fas fa-search"></i></button>
+        </div>
+
+        <div class="icons">
+            <span class="cart-icon-wrap" id="cart-icon-trigger">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-badge">0</span>
+            </span>
+            <a href="location.html" style="color:inherit;"><i class="fas fa-user"></i></a>
+        </div>
+    </header>
+
+    <!-- ================= CART SIDEBAR ================= -->
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>🛒 Your Cart</h2>
+            <span id="closeCart">&times;</span>
+        </div>
+
+        <div id="cartItems">
+            <p class="empty-cart">Your cart is empty.</p>
+        </div>
+
+        <div class="cart-footer">
+            <h3>Total : <span id="cartTotal">Rs.0</span></h3>
+            <button id="confirmOrder">Confirm Order</button>
+        </div>
+    </div>
+
+    <!-- ================= LOCATION HERO ================= -->
+
+    <div class="location-hero">
+        <h1>📍 Find Us</h1>
+        <p>Visit your nearest Dragon Bite outlet</p>
+    </div>
+
+    <!-- ================= MAIN LOCATION ================= -->
+
+    <section class="location-section">
+
+        <div class="location-info">
+            <h2>Dragon Bite - Main Branch</h2>
+            <p><i class="fas fa-map-marker-alt"></i> Blue Area, Islamabad, Pakistan</p>
+            <p><i class="fas fa-phone"></i> +92 300 1234567</p>
+            <p><i class="fas fa-envelope"></i> hello@dragonbite.com</p>
+            <p><i class="fas fa-clock"></i> Open Daily: 11:00 AM - 2:00 AM</p>
+            <button onclick="window.open('https://www.google.com/maps/search/?api=1&query=Blue+Area+Islamabad','_blank')">Get Directions</button>
+        </div>
+
+        <div class="location-picker">
+            <h2>📍 Set Your Delivery Location</h2>
+            <p class="hint">Type your address and press Enter, or click / drag the pin on the map — the address box fills automatically.</p>
+
+            <div class="address-search-box">
+                <input type="text" id="address-input" placeholder="Enter your delivery address..." autocomplete="off">
+                <button type="button" class="locate-btn" id="locate-me-btn" title="Use my current location">
+                    <i class="fas fa-crosshairs"></i>
+                </button>
+                <div id="suggestions-list"></div>
+            </div>
+
+            <div id="map"></div>
+
+            <button class="confirm-location-btn" id="confirm-location-btn">Confirm Delivery Location</button>
+        </div>
+
+    </section>
+
+    <!-- ================= OTHER BRANCHES ================= -->
+
+    <section class="branches">
+        <h2>Our Branches</h2>
+
+        <div class="branch-container">
+
+            <div class="branch-card">
+                <i class="fas fa-store"></i>
+                <h3>F-10 Markaz</h3>
+                <p>Islamabad</p>
+                <p>11 AM - 1 AM</p>
+            </div>
+
+            <div class="branch-card">
+                <i class="fas fa-store"></i>
+                <h3>G-11 Markaz</h3>
+                <p>Islamabad</p>
+                <p>11 AM - 1 AM</p>
+            </div>
+
+            <div class="branch-card">
+                <i class="fas fa-store"></i>
+                <h3>DHA Phase 2</h3>
+                <p>Islamabad</p>
+                <p>12 PM - 2 AM</p>
+            </div>
+
+            <div class="branch-card">
+                <i class="fas fa-store"></i>
+                <h3>Bahria Town</h3>
+                <p>Rawalpindi</p>
+                <p>11 AM - 1 AM</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer id="contact">
+        <h2>Dragon Bite</h2>
+        <p>Delicious Food Delivered Fast.</p>
+
+        <div class="social">
+            <i class="fab fa-facebook"></i>
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-youtube"></i>
+            <i class="fab fa-twitter"></i>
+        </div>
+
+        <p>© 2026 Dragon Bite. All Rights Reserved.</p>
+    </footer>
+
+    <button id="topBtn">↑</button>
+
+    <script src="script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+
+    <!-- ================= DELIVERY LOCATION PICKER (Leaflet + OpenStreetMap) ================= -->
+
+    <script>
+        (function () {
+
+            const defaultLat = 33.7167;
+            const defaultLng = 73.0631;
+
+            const addressInput = document.getElementById("address-input");
+            const suggestionsBox = document.getElementById("suggestions-list");
+            const locateBtn = document.getElementById("locate-me-btn");
+            const confirmBtn = document.getElementById("confirm-location-btn");
+
+            const map = L.map("map").setView([defaultLat, defaultLng], 15);
+
+            L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                maxZoom: 19,
+                attribution: "&copy; OpenStreetMap contributors"
+            }).addTo(map);
+
+            const marker = L.marker([defaultLat, defaultLng], { draggable: true }).addTo(map);
+
+            function reverseGeocode(lat, lng) {
+                addressInput.value = "Locating address...";
+                fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`)
+                    .then(res => res.json())
+                    .then(data => {
+                        addressInput.value = data.display_name || "Address not found";
+                    })
+                    .catch(() => {
+                        addressInput.value = "Could not fetch address. Try again.";
+                    });
+            }
+
+            function moveToPlace(place) {
+                const lat = parseFloat(place.lat);
+                const lng = parseFloat(place.lon);
+
+                map.setView([lat, lng], 17);
+                marker.setLatLng([lat, lng]);
+                addressInput.value = place.display_name;
+
+                suggestionsBox.style.display = "none";
+                suggestionsBox.innerHTML = "";
+            }
+
+            let searchTimeout;
+
+            addressInput.addEventListener("input", function () {
+                const query = this.value.trim();
+                clearTimeout(searchTimeout);
+
+                if (query.length < 3) {
+                    suggestionsBox.style.display = "none";
+                    suggestionsBox.innerHTML = "";
+                    return;
+                }
+
+                searchTimeout = setTimeout(function () {
+                    fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=5&q=${encodeURIComponent(query)}`)
+                        .then(res => res.json())
+                        .then(results => {
+                            suggestionsBox.innerHTML = "";
+
+                            if (!results.length) {
+                                suggestionsBox.style.display = "none";
+                                return;
+                            }
+
+                            results.forEach(function (place) {
+                                const item = document.createElement("div");
+                                item.textContent = place.display_name;
+
+                                item.addEventListener("click", function () {
+                                    moveToPlace(place);
+                                });
+
+                                suggestionsBox.appendChild(item);
+                            });
+
+                            suggestionsBox.style.display = "block";
+                        })
+                        .catch(() => {
+                            suggestionsBox.style.display = "none";
+                        });
+                }, 500);
+            });
+
+            addressInput.addEventListener("keypress", function (e) {
+                if (e.key !== "Enter") return;
+
+                e.preventDefault();
+                const query = this.value.trim();
+
+                if (query.length < 3) {
+                    alert("Please type a more complete address.");
+                    return;
+                }
+
+                clearTimeout(searchTimeout);
+
+                fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(query)}`)
+                    .then(res => res.json())
+                    .then(results => {
+                        if (!results.length) {
+                            alert("Address not found. Try a different search.");
+                            return;
+                        }
+                        moveToPlace(results[0]);
+                    })
+                    .catch(() => {
+                        alert("Could not search that address. Try again.");
+                    });
+            });
+
+            document.addEventListener("click", function (e) {
+                if (!suggestionsBox.contains(e.target) && e.target !== addressInput) {
+                    suggestionsBox.style.display = "none";
+                }
+            });
+
+            map.on("click", function (e) {
+                marker.setLatLng(e.latlng);
+                reverseGeocode(e.latlng.lat, e.latlng.lng);
+            });
+
+            marker.on("dragend", function () {
+                const pos = marker.getLatLng();
+                reverseGeocode(pos.lat, pos.lng);
+            });
+
+            locateBtn.addEventListener("click", function () {
+                if (!navigator.geolocation) {
+                    alert("Geolocation is not supported by your browser.");
+                    return;
+                }
+                navigator.geolocation.getCurrentPosition(function (position) {
+                    const lat = position.coords.latitude;
+                    const lng = position.coords.longitude;
+
+                    map.setView([lat, lng], 17);
+                    marker.setLatLng([lat, lng]);
+                    reverseGeocode(lat, lng);
+                }, function () {
+                    alert("Unable to fetch your current location.");
+                });
+            });
+
+            confirmBtn.addEventListener("click", function () {
+                if (!addressInput.value || addressInput.value === "Locating address...") {
+                    alert("Please select or type your delivery address first.");
+                    return;
+                }
+
+                const pos = marker.getLatLng();
+                const saved = saveDeliveryAddress(addressInput.value, pos.lat, pos.lng);
+
+                if (saved) {
+                    alert("Delivery location saved:\n" + addressInput.value);
+                    window.location.href = "myorders.html";
+                }
+            });
+
+            setTimeout(function () { map.invalidateSize(); }, 300);
+
+        })();
+    </script>
+
+</body>
+</html>

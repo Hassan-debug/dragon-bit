@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dragon Bite | Fast Food</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header>
+
+        <div class="logo">
+            🍔 Dragon Bite
+        </div>
+
+        <nav>
+
+            <ul>
+
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="deals.html">Deals</a></li>
+                <li><a href="myorders.html">My Orders</a></li>
+                <li><a href="trackorder.html">Track Order</a></li>
+                <li><a href="location.html">Location</a></li>
+
+            </ul>
+
+        </nav>
+
+        <div class="icons">
+
+    <div class="header-search">
+
+            <input type="text" id="headerSearch" placeholder="Search Food...">
+
+            <button id="searchBtn">
+                <i class="fas fa-search"></i>
+            </button>
+
+        </div>
+
+            <span class="cart-icon-wrap" id="cart-icon-trigger">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-badge">0</span>
+            </span>
+
+        <i class="fas fa-user"></i>
+
+    </div>
+
+    </header>
+
+    <!-- ================= CART SIDEBAR ================= -->
+
+    <div class="cart-sidebar" id="cartSidebar">
+
+        <div class="cart-header">
+
+            <h2>🛒 Your Cart</h2>
+
+            <span id="closeCart">&times;</span>
+
+        </div>
+
+        <div id="cartItems">
+
+            <p class="empty-cart">
+                Your cart is empty.
+            </p>
+
+        </div>
+
+        <div class="cart-footer">
+
+            <h3>
+
+                Total :
+                <span id="cartTotal">Rs.0</span>
+
+            </h3>
+
+            <button id="confirmOrder">
+
+                Confirm Order
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- ================= HERO ================= -->
+
+    <div class="slogan-ribbon">
+        <span>
+            <marquee behavior="scroll" direction="left" scrollamount="6">🍔 Every Bite Breathes Fire!   
+                         &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp 
+                    🍕Hot. Fresh. Fast. That's the Dragon Bite Promise🍕      
+                         &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp 
+                    🚀 Fast Delivery • Fresh Food • Unforgettable Flavor!
+            </marquee>
+        </span>
+    </div>
+
+    <section class="hero">
+
+        <div class="hero-text">
+
+            <h1>
+                Taste The <span>Dragon Fire</span>
+            </h1>
+
+            <p>
+                Fresh Burgers, Crispy Fries, Pizza,
+                Shawarma and Delicious Drinks delivered
+                hot to your doorstep.
+            </p>
+
+            <button onclick="window.location.href='menu.html'">
+                Order Now
+            </button>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img src="volcano burger.jpeg" alt="Burger">
+
+        </div>
+
+    </section>
+
+    <!-- ================= SEARCH ================= -->
+
+    <section class="search-section">
+
+        <h2>Find Your Favourite Food</h2>
+
+        <div class="page-search">
+
+            <input type="text"
+                id="foodSearch"
+                placeholder="Search Burger, Pizza, Fries...">
+
+            <button id="foodSearchBtn">
+                <i class="fas fa-search"></i>
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- ================= CATEGORIES ================= -->
+
+    <section class="categories">
+
+        <h2>Food Categories</h2>
+
+        <div class="category-container">
+
+            <div class="category-card">
+
+                <img src="burger.jpeg">
+
+                <h3>Burger</h3>
+
+            </div>
+
+            <div class="category-card">
+
+                <img src="pizza.jpeg">
+
+                <h3>Pizza</h3>
+
+            </div>
+
+            <div class="category-card">
+
+                <img src="fries.jpeg">
+
+                <h3>Dragon Fries</h3>
+
+            </div>
+
+            <div class="category-card">
+
+                <img src="sandwich.jpeg">
+
+                <h3>Sandwich</h3>
+            </div>
+
+
+            <div class="category-card">
+
+                <img src="pasta.jpeg">
+
+                <h3>Pasta</h3>
+            </div>
+
+
+            <div class="category-card">
+
+                <img src="wrap.jpeg">
+
+                <h3>Dragon Wraps</h3>
+            </div>
+            
+
+            <div class="category-card">
+
+                <img src="drinks.jpeg">
+
+                <h3>Drinks</h3>
+
+            </div>
+
+            <div class="category-card">
+
+                <img src="dip sauce.jpeg">
+
+                <h3>Dip sauce</h3>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= OUR Kitchen ================= -->
+
+<section class="makings">
+
+    <h2>🔥 Our Kitchen</h2>
+
+    <p>Watch how we prepare our delicious meals.</p>
+
+    <div class="video-container">
+
+        <div class="video-card">
+            <video controls muted loop>
+                <source src="burger making.mp4" type="video/mp4">
+            </video>
+            <h3>Dragon Burger</h3>
+        </div>
+
+        <div class="video-card">
+            <video controls muted loop>
+                <source src="pasta.mp4" type="video/mp4">
+            </video>
+            <h3>Pasta</h3>
+        </div>
+
+        <div class="video-card">
+            <video controls muted loop>
+                <source src="fries.mp4" type="video/mp4">
+            </video>
+            <h3>Dragon Fries</h3>
+        </div>
+
+        <div class="video-card">
+            <video controls muted loop>
+                <source src="wraps.mp4" type="video/mp4">
+            </video>
+            <h3>Wraps</h3>
+        </div>
+
+    </div>
+
+</section>
+
+    <!-- ================= OFFER ================= -->
+
+    <section class="offer" id="offers">
+
+        <h1>
+            🔥 Buy 2 Burgers Get 1 Free 🔥
+        </h1>
+
+        <p>
+            Limited Time Offer
+        </p>
+
+        <button>
+            Grab Offer
+        </button>
+
+    </section>
+
+    <!-- ================= WHY US ================= -->
+
+    <section class="why">
+
+        <h2>Why Choose Dragon Bite?</h2>
+
+        <div class="why-container">
+
+            <div class="box">
+
+                <i class="fas fa-truck"></i>
+
+                <h3>Fast Delivery</h3>
+
+                <p>30 Minutes Delivery</p>
+
+            </div>
+
+            <div class="box">
+
+                <i class="fas fa-burger"></i>
+
+                <h3>Fresh Food</h3>
+
+                <p>Cooked Daily</p>
+
+            </div>
+
+            <div class="box">
+
+                <i class="fas fa-star"></i>
+
+                <h3>Best Quality</h3>
+
+                <p>Premium Ingredients</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    
+
+    <!-- ================= NEWSLETTER ================= -->
+
+    <section class="newsletter">
+
+        <h2>Subscribe For Latest Offers</h2>
+
+        <input
+            type="email"
+            placeholder="Enter Your Email">
+
+        <button>
+            Subscribe
+        </button>
+
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer id="contact">
+
+        <h2>Dragon Bite</h2>
+
+        <p>
+            Delicious Food Delivered Fast.
+        </p>
+
+        <div class="social">
+
+            <i class="fab fa-facebook"></i>
+
+            <i class="fab fa-instagram"></i>
+
+            <i class="fab fa-youtube"></i>
+
+            <i class="fab fa-twitter"></i>
+
+        </div>
+
+        <p>
+            © 2026 Dragon Bite. All Rights Reserved.
+        </p>
+
+    </footer>
+
+    <!-- Back To Top -->
+
+    <button id="topBtn">
+
+        ↑
+
+    </button>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

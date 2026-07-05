@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deals | Dragon Bite</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+    <style>
+        .deals-hero {
+            background: linear-gradient(135deg, #ff4500, #ff9900);
+            color: white;
+            text-align: center;
+            padding: 60px 10%;
+        }
+
+        .deals-hero h1 {
+            font-size: 46px;
+            margin-bottom: 10px;
+        }
+
+        .deals-hero p {
+            font-size: 18px;
+        }
+
+        .deals-section {
+            background: #000;
+        }
+
+        .deals-section h2 {
+            text-align: center;
+            color: #ff9900;
+            font-size: 40px;
+            margin-bottom: 50px;
+        }
+
+        .deals-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+        }
+
+        .deal-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            text-align: center;
+            padding: 30px 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,.15);
+            transition: .4s;
+            position: relative;
+        }
+
+        .deal-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .deal-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #b90303;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .deal-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,.15);
+            transition: .4s;
+            position: relative;
+            padding-bottom: 25px;
+        }
+
+        .deal-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .deal-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+            object-fit: cover;
+            display: block;
+        }
+
+        .deal-content {
+            padding: 20px 20px 0;
+        }
+
+        .deal-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #b90303;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            z-index: 2;
+        }
+
+        .deal-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .deal-card p {
+            color: #777;
+            margin-bottom: 15px;
+        }
+
+        .option-group {
+            margin: 10px 0;
+            text-align: left;
+            font-size: 14px;
+            color: #444;
+        }
+
+        .option-group label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .option-group select {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            background: #fafafa;
+            cursor: pointer;
+        }
+
+        .deal-price {
+            margin: 15px 0;
+        }
+
+        .deal-price .old {
+            text-decoration: line-through;
+            color: #999;
+            margin-right: 10px;
+        }
+
+        .deal-price .new {
+            color: #ff4500;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .deal-card button {
+            background: #ff6600;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .deal-card button:hover {
+            background: black;
+        }
+
+        .deal-price .old {
+            text-decoration: line-through;
+            color: #999;
+            margin-right: 10px;
+        }
+
+        .deal-price .new {
+            color: #ff4500;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .deal-card button {
+            background: #ff6600;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .deal-card button:hover {
+            background: black;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">🍔 Dragon Bite</div>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="deals.html" class="active">Deals</a></li>
+                <li><a href="myorders.html">My Orders</a></li>
+                <li><a href="trackorder.html">Track Order</a></li>
+                <li><a href="location.html">Location</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-search">
+            <input type="text" id="headerSearch" placeholder="Search Food...">
+            <button id="searchBtn"><i class="fas fa-search"></i></button>
+        </div>
+
+        <div class="icons">
+            <span class="cart-icon-wrap" id="cart-icon-trigger">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-badge">0</span>
+            </span>
+            <a href="location.html" style="color:inherit;"><i class="fas fa-user"></i></a>
+        </div>
+    </header>
+
+    <!-- ================= CART SIDEBAR ================= -->
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>🛒 Your Cart</h2>
+            <span id="closeCart">&times;</span>
+        </div>
+
+        <div id="cartItems">
+            <p class="empty-cart">Your cart is empty.</p>
+        </div>
+
+        <div class="cart-footer">
+            <h3>Total : <span id="cartTotal">Rs.0</span></h3>
+            <button id="confirmOrder">Confirm Order</button>
+        </div>
+    </div>
+
+    <!-- ================= DEALS HERO ================= -->
+
+    <div class="deals-hero">
+        <h1>🔥 Dragon Bite Deals</h1>
+        <p>Grab our hottest offers before they're gone!</p>
+    </div>
+
+    <!-- ================= DEALS GRID ================= -->
+
+    <section class="deals-section">
+    <h2>Today's Hot Deals</h2>
+
+    <div class="deals-container">
+
+        <div class="deal-card">
+            <div class="deal-badge">1 PERSON DEAL</div>
+            <img src="solo deal.jpeg" alt="Solo Meal Deal">
+
+            <div class="deal-content">
+                <h3>Solo Meal Deal</h3>
+                <p>1 Burger + Regular Fries + Drink</p>
+
+                <div class="option-group">
+                    <label>Bread:</label>
+                    <select class="bread-select">
+                        <option value="brown">Brown Bread</option>
+                        <option value="black">Black Bread</option>
+                    </select>
+                </div>
+
+                <div class="option-group">
+                    <label>Drink:</label>
+                    <select class="drink-select">
+                        <option value="coke">Coke</option>
+                        <option value="7up">7-Up</option>
+                        <option value="mint">Mint Margarita</option>
+                    </select>
+                </div>
+
+                <div class="deal-price">
+                    <span class="old">Rs. 750</span>
+                    <span class="new">Rs. 550</span>
+                </div>
+
+                <button class="add-cart" data-name="Solo Meal Deal" data-price="550">Grab Deal</button>
+            </div>
+        </div>
+
+        <div class="deal-card">
+            <div class="deal-badge">2 PERSON DEAL</div>
+            <img src="duo deal.jpeg" alt="Duo Delight">
+
+            <div class="deal-content">
+                <h3>Duo Delight</h3>
+                <p>2 Burgers + 2 Fries + 2 Drinks</p>
+
+                <div class="option-group">
+                    <label>Bread:</label>
+                    <select class="bread-select">
+                        <option value="brown">Brown Bread</option>
+                        <option value="black">Black Bread</option>
+                    </select>
+                </div>
+
+                <div class="option-group">
+                    <label>Drink:</label>
+                    <select class="drink-select">
+                        <option value="coke">Coke</option>
+                        <option value="7up">7-Up</option>
+                        <option value="mint">Mint Margarita</option>
+                    </select>
+                </div>
+
+                <div class="deal-price">
+                    <span class="old">Rs. 1500</span>
+                    <span class="new">Rs. 1099</span>
+                </div>
+
+                <button class="add-cart" data-name="Duo Delight" data-price="1099">Grab Deal</button>
+            </div>
+        </div>
+
+        <div class="deal-card">
+            <div class="deal-badge">FAMILY DEAL</div>
+            <img src="family deal.jpeg" alt="Family Feast">
+
+            <div class="deal-content">
+                <h3>Family Feast</h3>
+                <p>2 Large Pizzas + 4 Burgers + 4 Fries + 4 Drinks (Serves 4-5)</p>
+
+                <div class="option-group">
+                    <label>Pizza Flavor:</label>
+                    <select class="pizza-select">
+                        <option value="fire">Fire Pizza</option>
+                        <option value="crown">Crown Crust Pizza</option>
+                        <option value="pepperoni">Pepperoni Pizza</option>
+                        <option value="tikka">Tikka Pizza</option>
+                        <option value="malai">Malai Pizza</option>
+                        <option value="bbq">BBQ Pizza</option>
+                        <option value="special">Special Pizza</option>
+                        <option value="fajita">Fajita Pizza</option>
+                    </select>
+                </div>
+
+                <div class="option-group">
+                    <label>Bread:</label>
+                    <select class="bread-select">
+                        <option value="brown">Brown Bread</option>
+                        <option value="black">Black Bread</option>
+                    </select>
+                </div>
+
+                <div class="option-group">
+                    <label>Drink:</label>
+                    <select class="drink-select">
+                        <option value="coke">Coke</option>
+                        <option value="7up">7-Up</option>
+                        <option value="mint">Mint Margarita</option>
+                    </select>
+                </div>
+
+                <div class="deal-price">
+                    <span class="old">Rs. 5200</span>
+                    <span class="new">Rs. 3999</span>
+                </div>
+
+                <button class="add-cart" data-name="Family Feast" data-price="3999">Grab Deal</button>
+            </div>
+        </div>
+
+        <div class="deal-card">
+            <div class="deal-badge">AFTER 11 PM</div>
+            <img src="midnight.jpeg" alt="Midnight Volcano Deal">
+
+            <div class="deal-content">
+                <h3>Midnight Volcano Deal</h3>
+                <p>1 Volcanic Burger + Drink. Available daily after 11:00 PM only</p>
+
+                <div class="option-group">
+                    <label>Bread:</label>
+                    <select class="bread-select">
+                        <option value="brown">Brown Bread</option>
+                        <option value="black">Black Bread</option>
+                    </select>
+                </div>
+
+                <div class="option-group">
+                    <label>Drink:</label>
+                    <select class="drink-select">
+                        <option value="coke">Coke</option>
+                        <option value="7up">7Up</option>
+                        <option value="mint">Mint Margarita</option>
+                    </select>
+                </div>
+
+                <div class="deal-price">
+                    <span class="old">Rs. 800</span>
+                    <span class="new">Rs. 599</span>
+                </div>
+
+                <button class="add-cart" data-name="Midnight Volcano Deal" data-price="599">Grab Deal</button>
+            </div>
+        </div>
+
+        <div class="deal-card">
+            <div class="deal-badge">BEST SELLER</div>
+            <img src="buy one.jpeg" alt="Buy 2 Burgers Get 1 Free">
+
+            <div class="deal-content">
+                <h3>Buy 2 Burgers Get 1 Free</h3>
+                <p>Mix and match any burger from our menu</p>
+
+                <div class="option-group">
+                    <label>Bread:</label>
+                    <select class="bread-select">
+                        <option value="brown">Brown Bread</option>
+                        <option value="black">Black Bread</option>
+                    </select>
+                </div>
+
+                <div class="deal-price">
+                    <span class="old">Rs. 1350</span>
+                    <span class="new">Rs. 900</span>
+                </div>
+
+                <button class="add-cart" data-name="Buy 2 Burgers Get 1 Free" data-price="900">Grab Deal</button>
+            </div>
+        </div>
+
+        <div class="deal-card">
+            <div class="deal-badge">LIMITED TIME</div>
+            <img src="combo.jpeg" alt="Family Pizza Combo">
+
+            <div class="deal-content">
+                <h3>Family Pizza Combo</h3>
+                <p>2 Large Pizzas + 4 Drinks + Dip Sauce Trio</p>
+
+                <div class="option-group">
+                    <label>Pizza Flavor:</label>
+                    <select class="pizza-select">
+                        <option value="fire">Fire Pizza</option>
+                        <option value="crown">Crown Crust Pizza</option>
+                        <option value="pepperoni">Pepperoni Pizza</option>
+                        <option value="tikka">Tikka Pizza</option>
+                        <option value="malai">Malai Pizza</option>
+                        <option value="bbq">BBQ Pizza</option>
+                        <option value="special">Special Pizza</option>
+                        <option value="fajita">Fajita Pizza</option>
+                    </select>
+                </div>
+
+                <div class="option-group">
+                    <label>Drink:</label>
+                    <select class="drink-select">
+                        <option value="coke">Coke</option>
+                        <option value="7up">7Up</option>
+                        <option value="mint">Mint Margarita</option>
+                    </select>
+                </div>
+
+                <div class="option-group">
+                    <label>Dip Sauce:</label>
+                    <select class="sauce-select">
+                        <option value="garlic">Garlic Sauce</option>
+                        <option value="mayo">Mayo Sauce</option>
+                        <option value="bbq">BBQ Sauce</option>
+                        <option value="mustard">Mustard Sauce</option>
+                    </select>
+                </div>
+
+                <div class="deal-price">
+                    <span class="old">Rs. 3200</span>
+                    <span class="new">Rs. 2499</span>
+                </div>
+
+                <button class="add-cart" data-name="Family Pizza Combo" data-price="2499">Grab Deal</button>
+            </div>
+        </div>
+
+        <div class="deal-card">
+            <div class="deal-badge">NEW</div>
+            <img src="hot chicken wings.jpeg" alt="Wings Party Pack">
+
+            <div class="deal-content">
+                <h3>Wings Party Pack</h3>
+                <p>20 Crispy Wings + 2 Dips of your choice</p>
+
+                <div class="option-group">
+                    <label>Wings Flavor:</label>
+                    <select class="wings-select">
+                        <option value="hot">Hot Chicken Wings</option>
+                        <option value="tangy">Tangy Masala Wings</option>
+                        <option value="cheesy">Cheesy Dynamite Wings</option>
+                    </select>
+                </div>
+
+                <div class="option-group">
+                    <label>Dip Sauce:</label>
+                    <select class="sauce-select">
+                        <option value="garlic">Garlic Sauce</option>
+                        <option value="mayo">Mayo Sauce</option>
+                        <option value="bbq">BBQ Sauce</option>
+                        <option value="mustard">Mustard Sauce</option>
+                    </select>
+                </div>
+
+                <div class="deal-price">
+                    <span class="old">Rs. 1560</span>
+                    <span class="new">Rs. 1199</span>
+                </div>
+
+                <button class="add-cart" data-name="Wings Party Pack" data-price="1199">Grab Deal</button>
+            </div>
+        </div>
+
+        <div class="deal-card">
+            <div class="deal-badge">WEEKEND ONLY</div>
+            <img src="wrap deal.jpeg" alt="Shawarma Duo">
+
+            <div class="deal-content">
+                <h3>Shawarma Duo</h3>
+                <p>Any 2 Wraps or Shawarma + Fries</p>
+
+                <div class="option-group">
+                    <label>Choose Type:</label>
+                    <select class="type-select">
+                        <option value="shawarma">Shawarma</option>
+                        <option value="wrap">Wrap</option>
+                    </select>
+                </div>
+
+                <div class="deal-price">
+                    <span class="old">Rs. 900</span>
+                    <span class="new">Rs. 699</span>
+                </div>
+
+                <button class="add-cart" data-name="Shawarma Duo" data-price="699">Grab Deal</button>
+            </div>
+        </div>
+
+        <div class="deal-card">
+            <div class="deal-badge">SAVE 25%</div>
+            <img src="flaming pasta.png" alt="Pasta Night">
+
+            <div class="deal-content">
+                <h3>Pasta Night</h3>
+                <p>Any Pasta + Garlic Bread + Drink</p>
+
+                <div class="option-group">
+                    <label>Drink:</label>
+                    <select class="drink-select">
+                        <option value="coke">Coke</option>
+                        <option value="7up">7Up</option>
+                        <option value="mint">Mint Margarita</option>
+                    </select>
+                </div>
+
+                <div class="deal-price">
+                    <span class="old">Rs. 800</span>
+                    <span class="new">Rs. 599</span>
+                </div>
+
+                <button class="add-cart" data-name="Pasta Night" data-price="599">Grab Deal</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer id="contact">
+        <h2>Dragon Bite</h2>
+        <p>Delicious Food Delivered Fast.</p>
+
+        <div class="social">
+            <i class="fab fa-facebook"></i>
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-youtube"></i>
+            <i class="fab fa-twitter"></i>
+        </div>
+
+        <p>© 2026 Dragon Bite. All Rights Reserved.</p>
+    </footer>
+
+    <button id="topBtn">↑</button>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
