@@ -416,6 +416,15 @@ transform:translateY(0);
     font-weight:bold;
 }
 
+/* Selected options (bread, size, spicy, sauce, drink, etc.) shown under item name in cart */
+.cart-item-options{
+    color:#777 !important;
+    font-size:13px;
+    font-weight:400 !important;
+    margin-bottom:4px;
+    line-height:1.4;
+}
+
 .qty-controls{
     display:flex;
     align-items:center;
@@ -646,6 +655,8 @@ transform:translateY(0);
     text-align:center;
     transition:.4s;
     box-shadow:0 10px 20px rgba(0,0,0,.08);
+    display:block;
+    color:inherit;
 }
 
 .category-card img{
@@ -673,6 +684,11 @@ transform:translateY(0);
     text-align:center;
     margin-bottom:50px;
     font-size:40px;
+}
+
+/* Sticky header ke neeche se scroll hone par section top thoda gap se dikhe */
+.menu{
+    scroll-margin-top:100px;
 }
 
 .menu-container{
@@ -820,6 +836,51 @@ transform:translateY(0);
     color:white;
 }
 
+/* Scalable offer cards (add as many .offer-card blocks as you want inside .offer-container) */
+.offer-container{
+    display:flex;
+    flex-wrap:wrap;
+    gap:30px;
+    justify-content:center;
+}
+
+.offer-card{
+    background:rgba(0,0,0,0.15);
+    border-radius:20px;
+    padding:50px 40px;
+    flex:1;
+    min-width:280px;
+    max-width:500px;
+}
+
+.offer-card h1{
+    font-size:38px;
+    margin-bottom:20px;
+}
+
+.offer-card p{
+    font-size:20px;
+}
+
+.offer-btn{
+    display:inline-block;
+    margin-top:25px;
+    background:white;
+    color:#ff4500;
+    padding:15px 35px;
+    border:none;
+    border-radius:40px;
+    cursor:pointer;
+    font-size:18px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.offer-btn:hover{
+    background:black;
+    color:white;
+}
+
 /*==========================
  WHY US
 ==========================*/
@@ -938,6 +999,19 @@ footer{
 
 #topBtn:hover{
     background:black;
+}
+
+/*==========================
+ DEALS PAGE - anchor scroll & highlight
+==========================*/
+
+.deal-card{
+    scroll-margin-top:100px;
+}
+
+.deal-card:target{
+    outline:3px solid #ff6600;
+    box-shadow:0 0 25px rgba(255,102,0,.6);
 }
 
 /*==========================
